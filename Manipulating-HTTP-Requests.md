@@ -27,14 +27,18 @@ In this article, I will be answering the following questions while explaining a 
 
 In the end, I will wrap up with some tricks I use everyday.
 
-Scenario #1: Suppose you created a script to Add Share buttons on a webpage. Users downloaded your javascript, hosted it on their server and included on their webpage. Consider your script is throwing some errors on a particular User website and you manage to have a fix ready for it. Since your script is running on other domain which obviously you can not control, how would you verify that your fix will run perfectly next time User performs the same steps (Download latest version, Host the latest and include on webpage).
+### Scenario 1: 
+Suppose you created a script to Add Share buttons on a webpage. Users downloaded your javascript, hosted it on their server and included on their webpage. Consider your script is throwing some errors on a particular User website and you manage to have a fix ready for it. Since your script is running on other domain which obviously you can not control, how would you verify that your fix will run perfectly next time User performs the same steps (Download latest version, Host the latest and include on webpage).
 
-Solution #1: Redirect Url Approach.
-All you need is to redirect the url of script present on website with the url of script on your localhost where you made the fix.
+### Solution 1: 
+Redirect Url Approach: All you need is to redirect the url of script present on website with the url of script on your localhost where you made the fix.
 
 Tools: There are many Browser Extensions using which you can redirect HTTP(s) Url.
 Chrome: [Requestly](chrome.google.com/webstore/detail/requestly/mdnleldcmiljblolnjhpnblkcekpdkpa),
 [Switcheroo Redirector](https://chrome.google.com/webstore/detail/switcheroo-redirector/cnmciclhnghalnpfhhleggldniplelbg?hl=en)
 
+Example: Using Requestly Chrome Extension
+
+![Requestly Redirect Url Example](http://codebrackets.github.io/resources/images/requestly_redirect_url_example.png)
 
 Note: If you redirect a HTTPS script Url to HTTP Url on secure website then you need to enable to Mix 
