@@ -3,8 +3,8 @@
 - [x] Debugging your JavaScript running on other domains.
 - [x] Running Custom JavaScript on other domains. (Include console approach and tell the execution of JS)
 - [x] Modifying Query Parameters
-- [] Writing Front End Code dependent on API even if they are not in place.
-- [] Debugging Cross Domain Ajax response
+- [x] Writing Front End Code dependent on API even if they are not in place.
+- [] Modifying Request and Response Headers
 - [] Ensuring third party libraries do not block your website.
 - [] Modifying and Blocking cookies on some Domain.
 - [] Removing Iframe security headers.
@@ -116,3 +116,27 @@ If URL already contains a query parameter say productId=1345 and you want to add
 You can achieve this via [Requestly](https://chrome.google.com/webstore/detail/requestly/mdnleldcmiljblolnjhpnblkcekpdkpa) like this:
 
 ![Requestly Replace URL Example to Modify Query Parameter](http://codebrackets.github.io/resources/images/Replace-Rule-Example.png)
+
+### Tip 4: Write Front End Code when APIs are not in place 
+
+#### Scenario:
+In Single Page App Development we fetch the data as we need it. For Example: Suppose you have build a page where you show a list of most favorited tweets of the day. The number of tweets is pretty large so it can not be loaded in one request. Hence, you have implemented Infinite Scrolling mechanism but you still lack the backend API hence you can not ensure your code works to which extent.
+
+#### Trick A: Make changes in your code where you make the GET call an return dummy JSON response.
+For Example: In case of Backbone framework, you can modify Model/Collection `parse` method to return dummy response. 
+Problem with this approach is neither you can commit your code in such a state nor you will be able to deliver to QE team for verification. In simple words, it is incomplete and as it is said 
+
+> If a code is not tested, it does not work.
+
+#### Trick B: Use Mock API Service
+For Example: You can mock your API response on a mock service like [Mockable.io](https://www.mockable.io). You might be thinking that you still need to change your end point in the code to point to mockable service URL. Wait! I won't let you do such a thing again.
+
+You can use Requestly "Replace in URL" mechanism to replace your end points with mockable URLs like
+
+![Requestly Replace Domain Example](http://codebrackets.github.io/resources/images/Requestly-Replace-Domain-Example.png)
+
+#### Note: You need to add Access-Control-Allow-Origin Header to the response given by the Mockable.io API so ensure your browser does not block [CORS request](https://developer.mozilla.org/en-US/docs/Web/HTTP/Access_control_CORS).
+
+
+
+ 
