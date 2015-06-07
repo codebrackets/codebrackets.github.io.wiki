@@ -1,13 +1,14 @@
 ## Contents
 
-- Debugging your JavaScript running on other domains.
-- Running Custom JavaScript on other domains. (Include console approach and tell the execution of JS)
-- Writing Front End Code dependent on API even if they are not in place.
-- Debugging Cross Domain Ajax response
-- Ensuring third party libraries do not block your website.
-- Modifying and Blocking cookies on some Domain.
-- Removing Iframe security headers.
-- Tips and Tricks (Bookmarks, Block Time Killing Websites)
+- [x] Debugging your JavaScript running on other domains.
+- [x] Running Custom JavaScript on other domains. (Include console approach and tell the execution of JS)
+- [] Modifying Query Parameters
+- [] Writing Front End Code dependent on API even if they are not in place.
+- [] Debugging Cross Domain Ajax response
+- [] Ensuring third party libraries do not block your website.
+- [] Modifying and Blocking cookies on some Domain.
+- [] Removing Iframe security headers.
+- [] Tips and Tricks (Bookmarks, Block Time Killing Websites)
 
 ## Audience
 This Article will be most beneficial to Web Developers using Google Chrome. Other readers can enjoy different techniques and the approaches they can use to solve similar issues.
@@ -90,7 +91,21 @@ This is a handy approach if you just need to calculate or read some values.
 
 Approach 2: Using Redirect Url mechanism
 
-We can look at the page source to identity one or more third party scripts like Analytics Script or Share  Bttons script or Disqus Comment box script. Once we have identified any such script which does not impact the functionality of the webpage, we can redirect that script to our script hosted somewhere (May be localhost). Now, whenever the page is loaded, third party script will be replaced by our script and our script executes everytime the page is loaded.
+We can look at the page source to identity one or more third party scripts like Analytics Script or Share  Buttons script or Disqus Comment box script. Once we have identified any such script which does not impact the functionality of the webpage, we can redirect that script to our script hosted somewhere (May be localhost). Now, whenever the page is loaded, third party script will be replaced by our script and our script executes every time the page is loaded.
 
 This approach is very handy while giving demo to customers who have not bought your product yet. This is really impactful and Customers gain more attention when you demonstrate your product on their website LIVE without involving any minimal effort of integration.
+
+Tip #3: Modifying Query Parameters in HTTP Request Url
+
+Scenario: Suppose your website's behavior is affected by the query parameters present in the URL. For example, Adding debug=true query parameter to URL starts printing logs in the browser console as User takes some actions. Now you want to add this query Parameter always as you navigate pages of your website.
+
+Trick #1: Manually modifying/adding `debug=true` parameter and reloading the page.
+This trick works good if you don't need to navigate to any other page. 
+
+Trick #2: Replace in Url Mechanism
+If URL already contains a query parameter say productId=1345 and you want to add debug parameter to it.
+You can achieve this via [Requestly](https://chrome.google.com/webstore/detail/requestly/mdnleldcmiljblolnjhpnblkcekpdkpa) like this:
+
+![Requestly Replace Url Example to Modify Query Parameter](http://codebrackets.github.io/resources/images/Replace-Rule-Example.png)
+
 
