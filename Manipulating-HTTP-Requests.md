@@ -34,11 +34,63 @@ Suppose you created a script to Add Share buttons on a webpage. Users downloaded
 Redirect Url Approach: All you need is to redirect the url of script present on website with the url of script on your localhost where you made the fix.
 
 Tools: There are many Browser Extensions using which you can redirect HTTP(s) Url.
-Chrome: [Requestly](chrome.google.com/webstore/detail/requestly/mdnleldcmiljblolnjhpnblkcekpdkpa),
+
+1. Chrome Browser: [Requestly](chrome.google.com/webstore/detail/requestly/mdnleldcmiljblolnjhpnblkcekpdkpa),
 [Switcheroo Redirector](https://chrome.google.com/webstore/detail/switcheroo-redirector/cnmciclhnghalnpfhhleggldniplelbg?hl=en)
+
+2. Firefox browser: Redirector (But it only works till certain Firefox version)
+
+3. Windows/Mac Platform: Charles Proxy and Fiddler.
 
 Example: Using Requestly Chrome Extension
 
 ![Requestly Redirect Url Example](http://codebrackets.github.io/resources/images/requestly_redirect_url_example.png)
+ 
+Note: If you redirect an HTTPS script to HTTP script on a secure website then your browser will block the http script with an indicator in Address bar. You need to Enable [Mixed Content](http://www.howtogeek.com/181911/htg-explains-what-exactly-is-a-mixed-content-warning/) to load http script on secure pages.
 
-Note: If you redirect a HTTPS script Url to HTTP Url on secure website then you need to enable to Mix 
+There are lots of scenarios where you need "Redirect" approach without having permissions to modify the actual website. 
+
+### Scenario 2: Running Custom Javascript on a website. 
+Suppose you created a script to track User clicks on the page and show reports corresponding to the clicks. Now, you want to demonstrate how your Javascript code works on website (www.customer.com). Your script is obviously not present on www.customer.com.  
+
+Solution 1: Using Browser Developer Tool
+
+All modern browsers provide Developer tools with rich set of capabilities. Using Developer Tool, you can execute your Javascript code in the context of the webpage opened in the tab. 
+
+Suppose I want to extract the username on [my profile tab of StackOverflow Page](http://stackoverflow.com/users/816213/blunderboy?tab=profile), I can execute the following code in DevTools Console
+
+    function isJqueryPresentOnPage() { 
+      return typeof window.jQuery !== 'defined' && typeof window.jQuery.fn.jquery !== 'undefined';
+    }
+    isJqueryPresentOnPage();
+    
+    Output: true
+    
+    function getJqueryVersion() { 
+      return jQuery.fn.jquery 
+    }
+    getJqueryVersion()
+    
+    Output: "1.7.1"
+    
+    function getUserProfileName() { 
+      return $('#user-card').find('.user-card-name').html().trim().split(' ')[0] 
+    }
+    getUserProfileName();
+    
+    Output: "blunderboy"
+
+Have a look at this snapshot: ![Stackoverflow Profile Page Code Execution](http://codebrackets.github.io/resources/images/StackOverlow_Code_execution.png)
+
+This approach is easy but it comes with certain limitations. Couple of points should be observed.
+1. Code is executed after all the scripts have been executed and DOM is also loaded
+2. Any modification done in DOM by this code would not persist. As soon as you reload the page you need to execute the same script again to get back those changes.
+
+This is a handy approach if you just need to calculate or read some values.
+
+Approach 2: Using Redirect Url mechanism
+
+We can look at the page source to identity one or more third party scripts like Analytics Script or Share  Bttons script or Disqus Comment box script. Once we have identified any such script which does not impact the functionality of the webpage, we can redirect that script to our script hosted somewhere (May be localhost). Now, whenever the page is loaded, third party script will be replaced by our script and our script executes everytime the page is loaded.
+
+This approach is very handy while giving demo to customers who have not bought your product yet. This is really impactful and Customers gain more attention when you demonstrate your product on their website LIVE without involving any minimal effort of integration.
+
