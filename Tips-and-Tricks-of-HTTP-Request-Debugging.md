@@ -5,7 +5,7 @@
 - [x] Modifying Query Parameters
 - [x] Writing Front End Code dependent on API even if they are not in place.
 - [] Modifying Request and Response Headers
-- [] Ensuring third party libraries do not block your website.
+- [x] Ensuring third party libraries do not block your website.
 - [] Modifying and Blocking cookies on some Domain.
 - [] Removing Iframe security headers.
 - [] Tips and Tricks (Bookmarks, Block Time Killing Websites)
@@ -23,7 +23,7 @@ In this article, I will be sharing few tips and tricks of HTTP Request Manipulat
 2. Execute some Custom Javascript code on a webpage.
 3. Modify Query Parameters in a URL.
 4. Work on front end Code when APIs are not in place.
-5. Ensure the impact of slow (or no) loading of third party library on your webpage.
+5. Ensure the impact of slow (or no) loading of external script on your webpage.
 6. Block a cookie for a particular domain.
 7. Bypass Iframe Security headers for a particular website.
 
@@ -31,7 +31,7 @@ In the end I will wrap up with some tricks I use everyday.
 
 ### Tip 1: Debug your javascript code running on Customer's website.
 
-#### Scenario: 
+#### Scenario
 Suppose you have created a script to Insert Share buttons on a webpage. Users downloaded your javascript, hosted it on their server and included on their webpage. Consider your script is throwing some errors on a particular User website and you manage to have a fix ready for it. Since your script is running on other domain which obviously you can not control, how would you verify that your fix will run perfectly next time User performs the same steps (Download latest version, Host the latest and include on webpage).
 
 #### Trick A: Redirect URL Mechanism
@@ -105,7 +105,7 @@ This approach is very handy while giving demo to customers who have not bought y
 
 ### Tip 3: Modifying Query Parameters in HTTP Request URL
 
-#### Scenario: 
+#### Scenario
 Suppose your website's behavior is affected by the query parameters present in the URL. For example, Adding debug=true query parameter to URL starts printing logs in the browser console as User takes some actions. Now you want to add this query Parameter always as you navigate pages of your website.
 
 #### Trick A: Manually modifying/adding `debug=true` parameter and reloading the page.
@@ -119,7 +119,7 @@ You can achieve this via [Requestly](https://chrome.google.com/webstore/detail/r
 
 ### Tip 4: Write Front End Code when APIs are not in place 
 
-#### Scenario:
+#### Scenario
 In Single Page App Development we fetch the data as we need it. For Example: Suppose you have build a page where you show a list of most favorited tweets of the day. The number of tweets is pretty large so it can not be loaded in one request. Hence, you have implemented Infinite Scrolling mechanism but you still lack the backend API hence you can not ensure your code works to which extent.
 
 #### Trick A: Make changes in your code where you make the GET call an return dummy JSON response.
@@ -129,14 +129,28 @@ Problem with this approach is neither you can commit your code in such a state n
 > If a code is not tested, it does not work.
 
 #### Trick B: Use Mock API Service
-For Example: You can mock your API response on a mock service like [Mockable.io](https://www.mockable.io). You might be thinking that you still need to change your end point in the code to point to mockable service URL. Wait! I won't let you do such a thing again.
+You can mock your API response on a mock service like [Mockable.io](https://www.mockable.io). You might be thinking that you still need to change your end point in the code to point to mockable service URL. Wait! I won't let you do such a thing again.
 
 You can use Requestly "Replace in URL" mechanism to replace your end points with mockable URLs like
 
 ![Requestly Replace Domain Example](http://codebrackets.github.io/resources/images/Requestly-Replace-Domain-Example.png)
 
-#### Note: You need to add Access-Control-Allow-Origin Header to the response given by the Mockable.io API so ensure your browser does not block [CORS request](https://developer.mozilla.org/en-US/docs/Web/HTTP/Access_control_CORS).
+#### Note: 
+You need to add Access-Control-Allow-Origin Header to the response given by the Mockable.io API so ensure your browser does not block [CORS request](https://developer.mozilla.org/en-US/docs/Web/HTTP/Access_control_CORS).
 
+### Tip 5: Ensure the impact of slow (or no) loading of external script on your page.
 
+#### Scenario
+Suppose your website is www.some-online-retailer.com and you included an external script http://cdn.exteral-service.com/js/share-buttons.js. Since this is an external server, you do not have any control over load time of this script. But You must ensure that if load time of this script is high or this script does not load at all, your page would load fine. 
 
- 
+#### Trick A: Throttling Mechanism in Charles Proxy
+Use [Charles proxy](http://www.charlesproxy.com/documentation/proxying/throttling/) to Implement Throttling. From documentation of Charles Throttling page:
+
+> Charles can be used to adjust the bandwidth and latency of your Internet connection. This enables you to simulate modem conditions using your high-speed connection.
+> The bandwidth may be throttled to any arbitrary bytes per second. This enables any connection speed to be simulated.
+
+#### Trick B: Block URL mechanism in Requestly
+You can use Requestly block URL mechanism in order to block certain scripts. Now you can ensure whether your site loads fine or not when call to external script gets failed.
+
+#### Example: Requestly - Block URL Mechanism
+![Requestly Cancel Rule Example](http://codebrackets.github.io/resources/images/Requestly-Cancel-Rule-Example.png)
